@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Воєнно-туристичний атлас України — інтерактивний ресурс для систематизації та дослідження просторового виміру воєнної спадщини й меморіалізації російсько-української війни.">
+    <meta name="keywords" content="воєнний туризм, воєнно-туристичний атлас України, воєнно-туристський атлас України, російсько-українська війна, меморіалізація, місця пам'яті, музеї війни, інтерактивна карта, карта російсько-української війни, воєнно-туристична карта російсько-української війни, військовий туризм, war tourism atlas Ukraine, war tourism map Ukraine">
+    <meta name="author" content="Андрій Гуда, Andrii Huda">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="Воєнно-туристичний атлас України">
+    <meta property="og:description" content="Інтерактивний ресурс для дослідження просторового виміру воєнної спадщини та меморіалізації російсько-української війни.">
+    <meta property="og:image" content="og-preview-bastion.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="War Tourism Atlas of Ukraine — Воєнно-туристичний атлас України">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Воєнно-туристичний атлас України">
+    <meta name="twitter:description" content="Інтерактивний ресурс для дослідження просторового виміру воєнної спадщини та меморіалізації російсько-української війни.">
+    <meta name="twitter:image" content="og-preview-bastion.jpg">
+    <title>War Tourism Atlas of Ukraine</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><clipPath id='r'><rect y='10' width='64' height='44' rx='8'/></clipPath></defs><g clip-path='url(%23r)'><rect y='10' width='64' height='22' fill='%230057b7'/><rect y='32' width='64' height='22' fill='%23ffd700'/></g></svg>">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Воєнно-туристичний атлас України",
+        "alternateName": ["War Tourism Atlas of Ukraine", "Воєнно-туристський атлас України"],
+        "description": "Інтерактивний вебкартографічний ресурс для систематизації та дослідження просторового виміру воєнної спадщини й меморіалізації російсько-української війни. Містить верифіковані музеї, алеї та стіни пам'яті, виставки, поховання, монументи, зруйновані та релігійні об'єкти України.",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "uk",
+        "isAccessibleForFree": true,
+        "spatialCoverage": {
+            "@type": "Country",
+            "name": "Ukraine"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Андрій Гуда",
+            "alternateName": "Andrii Huda",
+            "sameAs": "https://orcid.org/0009-0009-1466-8865"
+        }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://tile.openstreetmap.org.ua" crossorigin>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    />
+
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+    <header id="header">
+        <div class="header-row">
+            <div class="header-brand">
+                <h1 class="atlas-title">War Tourism Atlas of Ukraine</h1>
+                <div class="beta-wrapper">
+                    <button id="beta-badge" class="beta-badge" type="button" aria-label="Детальніше про проєкт">beta</button>
+                    <div class="beta-tooltip">Детальніше про проєкт</div>
+                </div>
+            </div>
+            <button id="mobile-filter-btn" type="button" aria-label="Фільтр">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span>Фільтр</span>
+            </button>
+        </div>
+    </header>
+
+    <aside id="sidebar" aria-label="Фільтр категорій">
+        <div class="sidebar-header">
+            <h2>ФІЛЬТР</h2>
+            <button id="sidebar-close" type="button" title="Закрити" aria-label="Закрити фільтр">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <div id="category-filters" class="filter-list">
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="museum" checked>
+                    <span class="punson" style="background-color: #0057b7;"></span>
+                    <span class="category-label">Музеї та музейні комплекси</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="alley" checked>
+                    <span class="punson" style="background-color: #e47200;"></span>
+                    <span class="category-label">Алеї, сквери та стіни пам'яті</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="exhibition" checked>
+                    <span class="punson" style="background-color: #00ff00;"></span>
+                    <span class="category-label">Виставки та інсталяції</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="cemetery" checked>
+                    <span class="punson" style="background-color: #fa003f;"></span>
+                    <span class="category-label">Поховання</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="monument" checked>
+                    <span class="punson" style="background-color: #47d6c7;"></span>
+                    <span class="category-label">Монументи та пам'ятники</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="destruction" checked>
+                    <span class="punson" style="background-color: #a000c8;"></span>
+                    <span class="category-label">Зруйновані та пошкоджені об'єкти</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" class="category-checkbox" value="religion" checked>
+                    <span class="punson" style="background-color: #ff4081;"></span>
+                    <span class="category-label">Релігійні об'єкти</span>
+                </label>
+            </div>
+        </div>
+    </aside>
+
+    <aside id="info-panel" class="hidden" aria-label="Інформація про об'єкт">
+        <button id="info-close" type="button" title="Закрити" aria-label="Закрити інформацію">&times;</button>
+        <div id="info-content"></div>
+    </aside>
+
+    <div id="welcome-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="modal-window">
+            <button id="welcome-close" class="modal-close" type="button" title="Закрити" aria-label="Закрити вікно">&times;</button>
+            <h2 id="welcome-title" class="modal-title">War Tourism Atlas of Ukraine (Beta 1.0)</h2>
+            <div class="modal-body">
+                <p><strong>«Воєнно-туристичний атлас України»</strong> – інтерактивний ресурс для систематизації та дослідження просторового виміру воєнної спадщини й меморіалізації. У версії 1.0 зібрано верифіковані об'єкти, пов'язані з російсько-українською війною; база атласу поступово доповнюється.</p>
+                <p>Для керування категоріями скористайтеся панеллю фільтрації, а для перегляду опису, координат і побудови маршруту – оберіть маркер на карті. У правому верхньому кутку доступне перемикання картографічної основи.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="welcome-explore" class="modal-explore-button" type="button" title="Закрити">Досліджувати</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="map" aria-label="Інтерактивна карта російсько-української війни"></main>
+    <noscript>Для роботи інтерактивного «Воєнно-туристичного атласу України» необхідно увімкнути JavaScript у браузері.</noscript>
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+
+    <script src="js/map.js"></script>
+    <script src="js/mobile.js"></script>
+
+</body>
+</html>
