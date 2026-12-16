@@ -9,6 +9,10 @@
 
     if (!filterButton || !sidebar) return;
 
+    if (window.innerWidth <= 768 && typeof map !== 'undefined') {
+        map.setMinZoom(5);
+    }
+
     if (window.L && L.DomEvent) {
         [sidebar, infoPanel].forEach(function (element) {
             if (!element) return;

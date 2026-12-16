@@ -74,8 +74,8 @@ const map = L.map('map', {
     minZoom: 6,
     maxZoom: 18,
     maxBounds: [
-        [43.0, 20.0],
-        [54.0, 41.0]
+        [41.5, 15.0],
+        [55.5, 46.0]
     ],
     maxBoundsViscosity: 1.0,
     layers: [vectorLayer, brightBase]

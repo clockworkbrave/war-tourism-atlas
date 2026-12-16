@@ -278,7 +278,7 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 50dvh;
+        max-height: 52dvh;
         border-radius: 1.25rem 1.25rem 0 0;
         padding: 1.15rem 1.25rem calc(1.15rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
         z-index: 1350;
@@ -299,8 +299,8 @@
 
     .info-description.mobile-clamped {
         display: -webkit-box;
-        -webkit-line-clamp: 7;
-        line-clamp: 7;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
