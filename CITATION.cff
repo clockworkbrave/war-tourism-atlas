@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "War Tourism Atlas of Ukraine (WTAU)"
+message: "If you use this web application or its geospatial dataset in your research, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Huda"
+    given-names: "Andrii"
+    orcid: "https://orcid.org/0009-0009-1466-8865"
+repository-code: "https://github.com/clockworkbrave/war-tourism-atlas"
+url: "https://clockworkbrave.github.io/war-tourism-atlas/"
+abstract: >-
+  An interactive web cartographic resource with a curated GeoJSON dataset of
+  verified war heritage and memorial sites from the Russia-Ukraine War,
+  organized across seven thematic map layers.
+
+  Інтерактивний вебкартографічний ресурс із верифікованою базою геоданих
+  (GeoJSON) об'єктів воєнної спадщини та місць пам'яті, пов'язаних із
+  російсько-українською війною, структурованих у семи тематичних
+  картографічних шарах.
+keywords:
+  - war tourism
+  - interactive map
+  - web atlas
+  - war heritage
+  - Ukraine
+  - воєнний туризм
+  - військовий туризм
+  - інтерактивна карта
+  - воєнно-туристичний атлас
+  - воєнно-туристський атлас
+  - російсько-українська війна
+  - меморіалізація
+version: "1.0.0-beta"
+date-released: "2026-12-17"
+license:
+  - MIT
+  - CC-BY-NC-4.0
